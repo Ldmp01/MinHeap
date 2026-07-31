@@ -1,0 +1,28 @@
+Repositorio: 
+
+El algoritmo de Dijkstra se utiliza para encontrar el camino más corto desde un nodo 
+origen hacia todos los demás nodos de un grafo con pesos no negativos. 
+En cada paso del proceso, el algoritmo requiere extraer el nodo que posea la distancia 
+acumulada más corta que aún no haya sido procesado de forma definitiva con la operación de 
+selección voraz o greedy.
+
+1. Limitación sin Montículos:
+Si se utiliza una lista o un arreglo lineal común para buscar dicho nodo mínimo, se 
+debe escanear toda la estructura secuencialmente. Esto toma un tiempo de O(V), donde 
+V es el número de vértices. A lo largo del algoritmo, esto resulta en una complejidad 
+total de O(V²), lo cual se vuelve ineficiente en grafos con gran densidad de nodos.
+
+2. Optimización con Min-Heap:
+Al introducir un Montículo Mínimo como una Cola de Prioridad, la eficiencia mejora de forma radical:
+   - La operación de obtener el nodo con la distancia más corta
+     y extraerlo se reduce a una complejidad de tiempo de O(log V) mediante el 
+     proceso recursivo de filtrado hacia abajo.
+   - Cuando se actualizan los caminos adyacentes de un nodo, 
+     las nuevas distancias más cortas descubiertas se insertan o actualizan en el 
+     montículo en un tiempo de O(log V) empleando upHeapify.
+
+3. Impacto en la Complejidad Temporal total:
+Gracias al Min-Heap, la complejidad global del algoritmo de Dijkstra pasa de ser 
+O(V²) a O((V + E) log V), donde E es la cantidad de aristas. En redes y sistemas de
+enrutamiento modernos, donde los grafos son gigantescos pero dispersos, esta optimización
+reduce drásticamente el uso de CPU y el tiempo de respuesta.
